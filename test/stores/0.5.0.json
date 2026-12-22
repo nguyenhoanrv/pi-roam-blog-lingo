@@ -1,0 +1,260 @@
+{
+	"version": "0.5.0",
+	"tables": {
+		"hoan.blogs.store:hoan.blogs.addresses": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.addresses\",\"version\":1,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"address\":{\"type\":\"str\"},\"post\":{\"type\":\"str\"}},\"key\":[\"library\",\"address\"],\"fingerprint\":\"acadfa10828e201f\",\"indexes\":{\"by_post\":[\"library\",\"post\"]}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.addresses\" (\"library\" TEXT NOT NULL, \"address\" TEXT NOT NULL, \"post\" TEXT NOT NULL, \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"address\")) STRICT, WITHOUT ROWID",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.addresses:by_post\" ON \"hoan.blogs.store:hoan.blogs.addresses\" (\"library\", \"post\", \"address\")"
+			],
+			"columns": ["library", "address", "post", "$v"],
+			"rows": []
+		},
+		"hoan.blogs.store:hoan.blogs.chat-places": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.chat-places\",\"version\":1,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"reader\":{\"type\":\"str\"},\"place\":{\"type\":\"str\"}},\"key\":[\"library\",\"reader\"],\"fingerprint\":\"5f01af3a1b86975f\",\"indexes\":{}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.chat-places\" (\"library\" TEXT NOT NULL, \"reader\" TEXT NOT NULL, \"place\" TEXT NOT NULL, \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"reader\")) STRICT, WITHOUT ROWID"
+			],
+			"columns": ["library", "reader", "place", "$v"],
+			"rows": [["{library}", "person:{ann}", "{annPlace}", 1], ["{library}", "person:{owner}", "{ownerPlace}", 1]]
+		},
+		"hoan.blogs.store:hoan.blogs.chats": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.chats\",\"version\":2,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"reader\":{\"type\":\"str\"},\"post\":{\"type\":\"str\"},\"session\":{\"type\":\"str\"},\"at\":{\"type\":\"int\"},\"placed\":{\"type\":\"bool\",\"default\":false}},\"key\":[\"library\",\"reader\",\"post\"],\"fingerprint\":\"7c364e442087fd6d\",\"indexes\":{\"by_post\":[\"library\",\"post\"]}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.chats\" (\"library\" TEXT NOT NULL, \"reader\" TEXT NOT NULL, \"post\" TEXT NOT NULL, \"session\" TEXT NOT NULL, \"at\" INTEGER NOT NULL CHECK (\"at\" BETWEEN -9007199254740991 AND 9007199254740991), \"placed\" INTEGER NOT NULL DEFAULT 0 CHECK (\"placed\" IN (0, 1)), \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"reader\", \"post\")) STRICT, WITHOUT ROWID",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.chats:by_post\" ON \"hoan.blogs.store:hoan.blogs.chats\" (\"library\", \"post\", \"reader\")"
+			],
+			"columns": ["library", "reader", "post", "session", "at", "placed", "$v"],
+			"rows": [
+				["{library}", "person:{ann}", "01900000-0000-7000-8000-000000000001", "{annChat}", 1767614700000, 1, 2],
+				["{library}", "person:{owner}", "01900000-0000-7000-8000-000000000001", "{ownerChat}", 1767614640000, 1, 2]
+			]
+		},
+		"hoan.blogs.store:hoan.blogs.covers": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.covers\",\"version\":1,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"post\":{\"type\":\"str\"},\"mime\":{\"type\":\"str\"},\"base64\":{\"type\":\"str\"}},\"key\":[\"library\",\"post\"],\"fingerprint\":\"4350e61356ff7ba0\",\"indexes\":{}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.covers\" (\"library\" TEXT NOT NULL, \"post\" TEXT NOT NULL, \"mime\" TEXT NOT NULL, \"base64\" TEXT NOT NULL, \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"post\")) STRICT, WITHOUT ROWID"
+			],
+			"columns": ["library", "post", "mime", "base64", "$v"],
+			"rows": [
+				[
+					"{library}",
+					"01900000-0000-7000-8000-000000000001",
+					"image/webp",
+					"UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA",
+					1
+				]
+			]
+		},
+		"hoan.blogs.store:hoan.blogs.images": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.images\",\"version\":1,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"post\":{\"type\":\"str\"},\"path\":{\"type\":\"str\"},\"mime\":{\"type\":\"str\"},\"base64\":{\"type\":\"str\"}},\"key\":[\"library\",\"post\",\"path\"],\"fingerprint\":\"83970f768a8a2e27\",\"indexes\":{}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.images\" (\"library\" TEXT NOT NULL, \"post\" TEXT NOT NULL, \"path\" TEXT NOT NULL, \"mime\" TEXT NOT NULL, \"base64\" TEXT NOT NULL, \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"post\", \"path\")) STRICT, WITHOUT ROWID"
+			],
+			"columns": ["library", "post", "path", "mime", "base64", "$v"],
+			"rows": [
+				[
+					"{library}",
+					"01900000-0000-7000-8000-000000000001",
+					"images/a.png",
+					"image/png",
+					"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+					1
+				]
+			]
+		},
+		"hoan.blogs.store:hoan.blogs.originals": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.originals\",\"version\":1,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"address\":{\"type\":\"str\"},\"language\":{\"type\":\"str\"},\"post\":{\"type\":\"str\"}},\"key\":[\"library\",\"address\",\"language\"],\"fingerprint\":\"11b9604b1d3ad0fa\",\"indexes\":{\"by_post\":[\"library\",\"post\"]}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.originals\" (\"library\" TEXT NOT NULL, \"address\" TEXT NOT NULL, \"language\" TEXT NOT NULL, \"post\" TEXT NOT NULL, \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"address\", \"language\")) STRICT, WITHOUT ROWID",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.originals:by_post\" ON \"hoan.blogs.store:hoan.blogs.originals\" (\"library\", \"post\", \"address\", \"language\")"
+			],
+			"columns": ["library", "address", "language", "post", "$v"],
+			"rows": [
+				["{library}", "blog.example/a", "en", "01900000-0000-7000-8000-000000000001", 1],
+				["{library}", "x.com/example/status/1", "en", "01900000-0000-7000-8000-000000000001", 1]
+			]
+		},
+		"hoan.blogs.store:hoan.blogs.posts": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.posts\",\"version\":3,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"post\":{\"type\":\"str\"},\"title\":{\"type\":\"str\"},\"author\":{\"type\":\"str\"},\"sourceUrl\":{\"type\":\"str\"},\"alternateUrls\":{\"type\":\"json\",\"version\":1,\"fingerprint\":\"b9ff37e8cbdd3eb1\"},\"addresses\":{\"type\":\"json\",\"version\":1,\"fingerprint\":\"b9ff37e8cbdd3eb1\"},\"docUrl\":{\"type\":\"str\"},\"docKey\":{\"type\":\"str\"},\"folder\":{\"type\":\"str\"},\"publishedAt\":{\"type\":\"str\"},\"tags\":{\"type\":\"json\",\"version\":1,\"fingerprint\":\"b9ff37e8cbdd3eb1\"},\"images\":{\"type\":\"int\"},\"missing\":{\"type\":\"json\",\"version\":1,\"fingerprint\":\"57b03634fa1035b5\"},\"hash\":{\"type\":\"str\"},\"savedAt\":{\"type\":\"int\"},\"updatedAt\":{\"type\":\"int\"},\"topic\":{\"type\":\"str\",\"default\":\"\"},\"summary\":{\"type\":\"str\",\"default\":\"\"},\"coverless\":{\"type\":\"bool\",\"default\":false},\"language\":{\"type\":\"str\",\"default\":\"vi\"}},\"key\":[\"library\",\"post\"],\"fingerprint\":\"21cfbcf8ecae475f\",\"indexes\":{\"by_saved\":[\"library\",\"savedAt\"],\"by_doc\":[\"library\",\"docKey\"],\"by_folder\":[\"library\",\"folder\"]}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.posts\" (\"library\" TEXT NOT NULL, \"post\" TEXT NOT NULL, \"title\" TEXT NOT NULL, \"author\" TEXT NOT NULL, \"sourceUrl\" TEXT NOT NULL, \"alternateUrls\" TEXT NOT NULL, \"alternateUrls$v\" INTEGER NOT NULL, \"addresses\" TEXT NOT NULL, \"addresses$v\" INTEGER NOT NULL, \"docUrl\" TEXT NOT NULL, \"docKey\" TEXT NOT NULL, \"folder\" TEXT NOT NULL, \"publishedAt\" TEXT NOT NULL, \"tags\" TEXT NOT NULL, \"tags$v\" INTEGER NOT NULL, \"images\" INTEGER NOT NULL CHECK (\"images\" BETWEEN -9007199254740991 AND 9007199254740991), \"missing\" TEXT NOT NULL, \"missing$v\" INTEGER NOT NULL, \"hash\" TEXT NOT NULL, \"savedAt\" INTEGER NOT NULL CHECK (\"savedAt\" BETWEEN -9007199254740991 AND 9007199254740991), \"updatedAt\" INTEGER NOT NULL CHECK (\"updatedAt\" BETWEEN -9007199254740991 AND 9007199254740991), \"topic\" TEXT NOT NULL DEFAULT '', \"summary\" TEXT NOT NULL DEFAULT '', \"coverless\" INTEGER NOT NULL DEFAULT 0 CHECK (\"coverless\" IN (0, 1)), \"language\" TEXT NOT NULL DEFAULT 'vi', \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"post\")) STRICT, WITHOUT ROWID",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.posts:by_doc\" ON \"hoan.blogs.store:hoan.blogs.posts\" (\"library\", \"docKey\", \"post\")",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.posts:by_folder\" ON \"hoan.blogs.store:hoan.blogs.posts\" (\"library\", \"folder\", \"post\")",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.posts:by_saved\" ON \"hoan.blogs.store:hoan.blogs.posts\" (\"library\", \"savedAt\", \"post\")"
+			],
+			"columns": [
+				"library",
+				"post",
+				"title",
+				"author",
+				"sourceUrl",
+				"alternateUrls",
+				"alternateUrls$v",
+				"addresses",
+				"addresses$v",
+				"docUrl",
+				"docKey",
+				"folder",
+				"publishedAt",
+				"tags",
+				"tags$v",
+				"images",
+				"missing",
+				"missing$v",
+				"hash",
+				"savedAt",
+				"updatedAt",
+				"topic",
+				"summary",
+				"coverless",
+				"language",
+				"$v"
+			],
+			"rows": [
+				[
+					"{library}",
+					"01900000-0000-7000-8000-000000000001",
+					"Bài cũ",
+					"Ann Lee",
+					"https://x.com/example/status/1",
+					"[\"https://blog.example/a\"]",
+					1,
+					"[\"x.com/example/status/1\",\"blog.example/a\"]",
+					1,
+					"",
+					"",
+					"{folder}/a",
+					"2020-01-02",
+					"[\"cũ\"]",
+					1,
+					1,
+					"[{\"path\":\"images/b.png\",\"why\":\"notFound\"}]",
+					1,
+					"8e1f5d3cfd5e853047ae020bda58c9dffcc90682b8082f68a5682b1973d0aef6",
+					1767614400000,
+					1767614400000,
+					"01900000-0000-7000-8000-000000000002",
+					"Một câu.",
+					0,
+					"en",
+					3
+				],
+				[
+					"{library}",
+					"01900000-0000-7000-8000-000000000003",
+					"Lạ",
+					"",
+					"",
+					"[]",
+					1,
+					"[]",
+					1,
+					"",
+					"",
+					"",
+					"",
+					"[]",
+					1,
+					0,
+					"[]",
+					1,
+					"2bbea8c449dccb708b223727484e7a1529fe4b554e0cccd05e5a5db0aeaa8a82",
+					1767614460000,
+					1767614460000,
+					"01900000-0000-7000-8000-000000000004",
+					"",
+					0,
+					"en",
+					3
+				],
+				[
+					"{library}",
+					"01900000-0000-7000-8000-000000000005",
+					"小さい船",
+					"",
+					"",
+					"[]",
+					1,
+					"[]",
+					1,
+					"",
+					"",
+					"",
+					"",
+					"[]",
+					1,
+					0,
+					"[]",
+					1,
+					"be78f91c1c0ce48cc5a57c9d3c2c7d9d79b4b5fce2c4f3dc73185bb0c3852d8d",
+					1767614580000,
+					1767614580000,
+					"",
+					"",
+					0,
+					"ja",
+					3
+				]
+			]
+		},
+		"hoan.blogs.store:hoan.blogs.reads": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.reads\",\"version\":1,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"reader\":{\"type\":\"str\"},\"post\":{\"type\":\"str\"},\"at\":{\"type\":\"int\"}},\"key\":[\"library\",\"reader\",\"post\"],\"fingerprint\":\"2e64f6aca6329e09\",\"indexes\":{\"by_post\":[\"library\",\"post\"]}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.reads\" (\"library\" TEXT NOT NULL, \"reader\" TEXT NOT NULL, \"post\" TEXT NOT NULL, \"at\" INTEGER NOT NULL CHECK (\"at\" BETWEEN -9007199254740991 AND 9007199254740991), \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"reader\", \"post\")) STRICT, WITHOUT ROWID",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.reads:by_post\" ON \"hoan.blogs.store:hoan.blogs.reads\" (\"library\", \"post\", \"reader\")"
+			],
+			"columns": ["library", "reader", "post", "at", "$v"],
+			"rows": [["{library}", "person:{owner}", "01900000-0000-7000-8000-000000000001", 1767614520000, 1]]
+		},
+		"hoan.blogs.store:hoan.blogs.settings": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.settings\",\"version\":1,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"language\":{\"type\":\"str\"},\"notes\":{\"type\":\"str\"},\"folder\":{\"type\":\"str\"},\"texts\":{\"type\":\"str\"}},\"key\":[\"library\"],\"fingerprint\":\"d453dd247d569db5\",\"indexes\":{}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.settings\" (\"library\" TEXT NOT NULL, \"language\" TEXT NOT NULL, \"notes\" TEXT NOT NULL, \"folder\" TEXT NOT NULL, \"texts\" TEXT NOT NULL, \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\")) STRICT, WITHOUT ROWID"
+			],
+			"columns": ["library", "language", "notes", "folder", "texts", "$v"],
+			"rows": [["{library}", "ja", "Ngắn.", "~/Documents/blogs", "", 1]]
+		},
+		"hoan.blogs.store:hoan.blogs.texts": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.texts\",\"version\":3,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"post\":{\"type\":\"str\"},\"markdown\":{\"type\":\"str\"},\"plain\":{\"type\":\"str\"},\"folded\":{\"type\":\"str\"},\"words\":{\"type\":\"int\",\"default\":0}},\"key\":[\"library\",\"post\"],\"fingerprint\":\"538072f9a19bedce\",\"indexes\":{}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.texts\" (\"library\" TEXT NOT NULL, \"post\" TEXT NOT NULL, \"markdown\" TEXT NOT NULL, \"plain\" TEXT NOT NULL, \"folded\" TEXT NOT NULL, \"words\" INTEGER NOT NULL DEFAULT 0 CHECK (\"words\" BETWEEN -9007199254740991 AND 9007199254740991), \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"post\")) STRICT, WITHOUT ROWID"
+			],
+			"columns": ["library", "post", "markdown", "plain", "folded", "words", "$v"],
+			"rows": [
+				[
+					"{library}",
+					"01900000-0000-7000-8000-000000000001",
+					"# Bài cũ\n\n![a](images/a.png)\n![b](images/b.png)\n\nBộ nhớ, một が hai.",
+					"Bài cũ a b Bộ nhớ, một が hai.",
+					"bai cu a b bo nho, mot が hai.",
+					8,
+					3
+				],
+				["{library}", "01900000-0000-7000-8000-000000000003", "***", "*", "*", 0, 3],
+				[
+					"{library}",
+					"01900000-0000-7000-8000-000000000005",
+					"# 小さい船\n\n船は小さい。",
+					"小さい船 船は小さい。",
+					"小さい船 船は小さい。",
+					4,
+					3
+				]
+			]
+		},
+		"hoan.blogs.store:hoan.blogs.topics": {
+			"definition": "{\"table\":\"hoan.blogs.store:hoan.blogs.topics\",\"version\":2,\"state\":\"ready\",\"columns\":{\"library\":{\"type\":\"str\"},\"topic\":{\"type\":\"str\"},\"name\":{\"type\":\"str\"},\"nameKey\":{\"type\":\"str\"},\"place\":{\"type\":\"int\"}},\"key\":[\"library\",\"topic\"],\"fingerprint\":\"c9fbbc5e7967a009\",\"indexes\":{\"by_place\":[\"library\",\"place\"],\"by_name\":[\"library\",\"nameKey\"]}}",
+			"sql": [
+				"CREATE TABLE \"hoan.blogs.store:hoan.blogs.topics\" (\"library\" TEXT NOT NULL, \"topic\" TEXT NOT NULL, \"name\" TEXT NOT NULL, \"nameKey\" TEXT NOT NULL, \"place\" INTEGER NOT NULL CHECK (\"place\" BETWEEN -9007199254740991 AND 9007199254740991), \"$v\" INTEGER NOT NULL, PRIMARY KEY (\"library\", \"topic\")) STRICT, WITHOUT ROWID",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.topics:by_name\" ON \"hoan.blogs.store:hoan.blogs.topics\" (\"library\", \"nameKey\", \"topic\")",
+				"CREATE INDEX \"hoan.blogs.store:hoan.blogs.topics:by_place\" ON \"hoan.blogs.store:hoan.blogs.topics\" (\"library\", \"place\", \"topic\")"
+			],
+			"columns": ["library", "topic", "name", "nameKey", "place", "$v"],
+			"rows": [
+				["{library}", "01900000-0000-7000-8000-000000000002", "Đời sống", "doi song", 0, 2],
+				["{library}", "01900000-0000-7000-8000-000000000004", "AI", "ai", 1, 2]
+			]
+		}
+	}
+}

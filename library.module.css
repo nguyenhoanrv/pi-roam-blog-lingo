@@ -1,0 +1,1373 @@
+/* The library's parts: the list, the reader, the sheets. Elanor's tokens, but the sizes of its own layouts and the
+ * reader's type (`.text`), which is larger and more open than the kit's prose. */
+
+.view {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	min-inline-size: 0;
+	inline-size: 100%;
+	margin-inline: auto;
+	padding-block: var(--semantic-dimension-space-padding-small)
+		calc(
+			var(--semantic-dimension-space-padding-xx-large) +
+			var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))
+		);
+}
+
+/* The front page. What it looks like follows its pane, not the window: it stands beside an open chat too. */
+.view {
+	max-inline-size: 70rem;
+	container: blogs-library / inline-size;
+}
+
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.count,
+.facts,
+.snippet,
+.path,
+.muted {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.list,
+.rows,
+.topics,
+.nav > ul,
+.entries,
+.missing {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* The front page's head: its name, the search, the one main act, the rest behind ⋯. */
+.head {
+	flex-wrap: nowrap;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block: var(--semantic-dimension-space-padding-small);
+}
+
+.title {
+	flex: 1 0 auto;
+}
+
+.search {
+	flex: 0 1 22rem;
+	min-inline-size: 0;
+}
+
+.translate {
+	flex: none;
+	white-space: nowrap;
+}
+
+.columns[data-topics] {
+	display: grid;
+	grid-template-columns: 12.5rem minmax(0, 1fr);
+	gap: calc(var(--semantic-dimension-space-gap-large) + var(--semantic-dimension-space-gap-small));
+	align-items: start;
+}
+
+.posts {
+	min-inline-size: 0;
+}
+
+.nav {
+	position: sticky;
+	inset-block-start: var(--semantic-dimension-space-padding-medium);
+	min-inline-size: 0;
+}
+
+.nav > ul {
+	display: flex;
+	flex-direction: column;
+	/* Many topics scroll in the column, so the last one is reached without leaving the posts' start. */
+	max-block-size: calc(100dvh - 8rem);
+	overflow-y: auto;
+	scrollbar-width: thin;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+}
+
+.navEntry {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: 100%;
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-small) var(--semantic-dimension-space-padding-large);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.navEntry[aria-pressed="true"] {
+	background-color: var(--semantic-color-background-fill-secondary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.navCount {
+	color: var(--semantic-color-text-secondary);
+	font-weight: var(--semantic-font-weight-ui-regular, 400);
+	font-variant-numeric: tabular-nums;
+}
+
+.controls,
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.controls {
+	justify-content: space-between;
+	margin-block-end: var(--semantic-dimension-space-gap-medium);
+}
+
+/* A filter is quiet until it is on. */
+.filter.filter {
+	color: var(--semantic-color-text-secondary);
+}
+
+.filter.filter[aria-pressed="true"],
+.filter.filter[data-on] {
+	background-color: var(--semantic-color-background-fill-secondary);
+	color: var(--semantic-color-text-primary);
+}
+
+.longMenu {
+	max-block-size: min(24rem, var(--available-height, 24rem));
+	overflow-y: auto;
+}
+
+/* Topics of a post or two share the width. */
+.smallTopics {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: calc(var(--semantic-dimension-space-gap-large) + var(--semantic-dimension-space-gap-small))
+		var(--semantic-dimension-space-gap-large);
+	align-items: start;
+}
+
+.posts > .section + .section,
+.posts > .section + .smallTopics,
+.posts > .smallTopics + .section {
+	margin-block-start: calc(var(--semantic-dimension-space-gap-large) + var(--semantic-dimension-space-gap-medium));
+}
+
+.sectionHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-block-size: var(--semantic-dimension-size-medium);
+	margin-block-end: var(--semantic-dimension-space-gap-small);
+}
+
+.sectionHead > :first-child {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.sectionHead > button {
+	flex: none;
+}
+
+/* A topic's section: one post large, the next ones beside it. */
+.shelf {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-large);
+	align-items: start;
+}
+
+.rows {
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.rows > li {
+	border-block-end: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.post {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--semantic-dimension-space-gap-medium);
+	align-items: start;
+	padding-block: var(--semantic-dimension-space-padding-large);
+}
+
+.post[data-size="full"] {
+	padding-block: var(--semantic-dimension-space-padding-x-large);
+}
+
+.post[data-size="lead"] {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block: 0;
+}
+
+.cover {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background-color: var(--semantic-color-background-fill-secondary);
+	outline: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-small));
+}
+
+.cover > img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+/* The words come first to a screen reader and the keyboard; the picture stands above them. */
+.post[data-size="lead"] > .cover {
+	order: -1;
+	margin-block-end: var(--semantic-dimension-space-gap-x-small);
+}
+
+.post[data-size="lead"]:not([data-cover]) {
+	padding-block-start: var(--semantic-dimension-space-padding-large);
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.postText {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+/* The title is the post's button, stretched over the whole of it. */
+.open {
+	display: block;
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	text-align: start;
+	text-wrap: pretty;
+	cursor: pointer;
+}
+
+.post[data-size="full"] .open {
+	font: var(--semantic-typography-heading-app-6);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.post[data-size="lead"] .open {
+	font: var(--semantic-typography-heading-app-5);
+}
+
+.open::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.open:focus-visible {
+	outline: none;
+}
+
+.open:focus-visible::after,
+.navEntry:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+
+.postSummary,
+.snippet {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-primary);
+	text-wrap: pretty;
+}
+
+.snippet {
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.postFoot {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* Each fact stays whole where it can: a line ends between two, never in one. The dot before a line's first is cut. */
+.factLine {
+	--dot-room: 0.95em;
+
+	flex: 1;
+	min-inline-size: 0;
+	margin: 0;
+	margin-inline-start: calc(-1 * var(--dot-room));
+	clip-path: inset(0 0 0 var(--dot-room));
+}
+
+.factLine > span {
+	position: relative;
+	display: inline-block;
+	max-inline-size: 100%;
+	padding-inline-start: var(--dot-room);
+}
+
+.factLine > span::before {
+	content: "·";
+	position: absolute;
+	inset-inline-start: 0;
+	inline-size: var(--dot-room);
+	text-align: center;
+}
+
+.lacking {
+	color: var(--semantic-color-text-warning);
+}
+
+.lacking svg {
+	inline-size: 1em;
+	block-size: 1em;
+	margin-inline-end: 0.25em;
+	vertical-align: -0.125em;
+}
+
+/* Above the title's button, and no taller than a line of facts, so rows keep their height with it and without. */
+.postMenu {
+	position: relative;
+	z-index: 1;
+	flex: none;
+	margin-block: calc(-1 * var(--semantic-dimension-space-padding-medium));
+	color: var(--semantic-color-text-secondary);
+}
+
+.post[data-size="small"] > .cover {
+	inline-size: 7rem;
+	block-size: 3.5rem;
+}
+
+.post[data-size="full"] > .cover {
+	inline-size: 10.5rem;
+	block-size: 6rem;
+}
+
+.post[data-size="lead"] > .cover {
+	aspect-ratio: 2;
+}
+
+@media (hover: hover) {
+	.navEntry:not([aria-pressed="true"]):hover {
+		background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+
+	.post:hover .open {
+		color: var(--semantic-color-text-link);
+	}
+
+	/* Quiet until the post is pointed at or reached by the keyboard, and over the facts, so it takes no room of theirs. */
+	.postMenu {
+		position: absolute;
+		inset-inline-end: 0;
+		border-radius: var(--semantic-dimension-radius-medium);
+		background-color: var(--semantic-color-background-canvas);
+		opacity: 0;
+	}
+
+	.post:hover .postMenu,
+	.postMenu:focus-within,
+	.postMenu:has([aria-expanded="true"]) {
+		opacity: 1;
+	}
+}
+
+@container blogs-library (width < 52rem) {
+	.columns[data-topics] {
+		display: block;
+	}
+
+	.nav {
+		position: static;
+		margin-block-end: var(--semantic-dimension-space-gap-medium);
+	}
+
+	.nav > ul {
+		flex-direction: row;
+		gap: var(--semantic-dimension-space-gap-x-small);
+		/* Room for the focus ring, which the row would cut. */
+		padding: var(--semantic-dimension-space-padding-xx-small);
+		margin-inline: calc(-1 * var(--semantic-dimension-space-padding-xx-small));
+		overflow: auto hidden;
+		overscroll-behavior-x: contain;
+		scrollbar-width: none;
+	}
+
+	.nav > ul > li {
+		flex: none;
+	}
+
+	.navEntry {
+		min-block-size: var(--semantic-dimension-size-medium);
+		align-items: center;
+		background-color: var(--semantic-color-background-fill-secondary);
+		white-space: nowrap;
+	}
+
+	.navEntry > :first-child {
+		max-inline-size: 14rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.navEntry[aria-pressed="true"] {
+		background-color: var(--semantic-color-text-primary);
+		color: var(--semantic-color-background-canvas);
+	}
+
+	.navEntry[aria-pressed="true"] > .navCount {
+		color: inherit;
+	}
+}
+
+@container blogs-library (width < 39rem) {
+	.head {
+		flex-wrap: wrap;
+	}
+
+	.search {
+		order: 1;
+		/* The field keeps room for its focus ring: its edge stands in line with the rest all the same. */
+		flex: 1 0 calc(100% + 0.375rem);
+		margin-inline: -0.1875rem;
+	}
+
+	.shelf {
+		display: block;
+	}
+
+	.smallTopics {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--semantic-dimension-space-gap-large);
+	}
+
+	.shelf > .post[data-size="lead"] {
+		margin-block-end: var(--semantic-dimension-space-gap-medium);
+	}
+
+	.post[data-size="full"] > .cover {
+		inline-size: 6rem;
+		block-size: 4rem;
+	}
+
+	.post[data-size="full"] .postSummary,
+	.snippet {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+	}
+}
+
+@media (width < 48rem) {
+	.navEntry,
+	.filter {
+		min-block-size: var(--semantic-dimension-size-large);
+	}
+}
+
+/* A finger's target; the row keeps its height. */
+@media (hover: none) {
+	.postMenu {
+		margin-block: calc(-1 * var(--semantic-dimension-space-padding-x-large));
+		margin-inline-end: calc(-1 * var(--semantic-dimension-space-padding-medium));
+	}
+
+	.postMenu > button,
+	.topicRow > button,
+	.bar button {
+		min-inline-size: var(--semantic-dimension-size-large);
+		min-block-size: var(--semantic-dimension-size-large);
+	}
+}
+
+/* The topics arranged, one to a row. */
+.topics {
+	border-block: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.topics:empty {
+	display: none;
+}
+
+.topics > li + li {
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.topicRow,
+.inline {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+}
+
+.inline {
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.inline > input {
+	flex: 1 1 10rem;
+	inline-size: auto;
+	min-inline-size: 0;
+}
+
+.topicName {
+	flex: 1;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+/* One thing to set: its name, a line on it, its field. */
+.setting {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+}
+
+.settingName {
+	font: var(--semantic-typography-ui-label);
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.outLink {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+}
+
+.outLink svg {
+	inline-size: var(--semantic-dimension-size-icon-small);
+	block-size: var(--semantic-dimension-size-icon-small);
+}
+
+.problem {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.empty {
+	padding-block: var(--semantic-dimension-space-padding-xx-large);
+}
+
+/* The post read. Its bar and the chat's stand at one height with one line under them, so both read as one page. */
+.split {
+	--blogs-bar: 3rem;
+
+	display: flex;
+	align-items: flex-start;
+	inline-size: 100%;
+	min-inline-size: 0;
+}
+
+.reader {
+	flex: 1;
+	min-inline-size: 0;
+	padding-block-end: calc(
+		var(--semantic-dimension-space-padding-xxxx-large) +
+		var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))
+	);
+	container: blogs-reader / inline-size;
+}
+
+/* The way back stays in reach however far down a long post the reader is. */
+.bar {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	box-sizing: border-box;
+	min-block-size: var(--blogs-bar, 3rem);
+	border-block-end: var(--semantic-dimension-border-width-small) solid transparent;
+	background-color: var(--semantic-color-background-canvas);
+}
+
+.bar[data-scrolled],
+.reader[data-chat] > .bar {
+	border-block-end-color: var(--semantic-color-border-secondary);
+}
+
+/* The text keeps clear of the chat beside it. */
+.reader[data-chat] > .page {
+	padding-inline-end: var(--semantic-dimension-space-padding-xx-large);
+}
+
+.bar > .actions {
+	flex-wrap: nowrap;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.quiet.quiet {
+	color: var(--semantic-color-text-primary);
+}
+
+.mark {
+	color: var(--semantic-color-icon-secondary);
+}
+
+.mark[aria-pressed="true"] {
+	color: var(--semantic-color-text-on-secondary-fill-positive);
+}
+
+.mark[aria-pressed="true"]::before {
+	background-color: var(--semantic-color-background-fill-secondary-positive);
+}
+
+/* The text in the middle, its contents in the margin at its end where that is wide enough. */
+.page {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 40rem) minmax(0, 1fr);
+	column-gap: var(--semantic-dimension-space-gap-x-large);
+	padding-block-start: var(--semantic-dimension-space-padding-xx-large);
+}
+
+.column {
+	grid-column: 2;
+	min-inline-size: 0;
+}
+
+.contents {
+	display: none;
+	grid-column: 3;
+	position: sticky;
+	inset-block-start: calc(var(--blogs-bar) + var(--semantic-dimension-space-padding-xx-large));
+	align-self: start;
+	max-inline-size: 15rem;
+	max-block-size: calc(100dvh - var(--blogs-bar) - 7rem);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+
+.contents a,
+.contentsList a {
+	min-block-size: 0;
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.contents a:focus-visible,
+.contentsList a:focus-visible {
+	margin: 0;
+	padding-inline: var(--semantic-dimension-space-padding-large) 0;
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+.contentsPopup {
+	box-sizing: border-box;
+	inline-size: min(22rem, var(--available-width, 90vw));
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.contentsList {
+	max-block-size: min(28rem, calc(var(--available-height, 28rem) - 2rem));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+@container blogs-reader (width >= 66rem) {
+	.contents {
+		display: block;
+	}
+
+	.contentsButton {
+		display: none;
+	}
+}
+
+@container blogs-reader (width < 44rem) {
+	.page {
+		display: block;
+		padding-block-start: var(--semantic-dimension-space-padding-large);
+	}
+
+	.column {
+		max-inline-size: 40rem;
+		margin-inline: auto;
+	}
+}
+
+.postHead {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-medium);
+	margin-block-end: calc(var(--semantic-dimension-space-gap-x-large) + var(--semantic-dimension-space-gap-small));
+	overflow-wrap: anywhere;
+}
+
+.postTitle,
+.lede,
+.postFacts {
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.postTitle {
+	text-wrap: pretty;
+}
+
+.topicLink {
+	margin: 0;
+	margin-block-end: calc(-1 * var(--semantic-dimension-space-gap-small));
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	text-align: start;
+	cursor: pointer;
+}
+
+.topicLink:focus-visible,
+.topicChoice:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: var(--semantic-dimension-border-width-focus-ring);
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.lede {
+	/* As wide as the text, so one that runs from the right begins where the text does. */
+	align-self: stretch;
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font-family: var(--semantic-font-family-prose);
+	font-size: 1.25rem;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.postFacts {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	line-height: 1.6;
+}
+
+.siteLink.siteLink {
+	color: inherit;
+	font: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+/* A link's look for what opens a post here. */
+.textLink {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	cursor: pointer;
+}
+
+.textLink:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.siteLink svg {
+	inline-size: 0.875em;
+	block-size: 0.875em;
+	margin-inline-start: 0.2em;
+	vertical-align: -0.1em;
+}
+
+/* The text: the kit's prose, a size larger and its lines wider apart, for an hour's reading and for Vietnamese's
+ * stacked marks. The kit composes its prose of these tokens, so all of it follows: lists, tables, quotes. */
+.text {
+	--semantic-typography-prose-primary-font-size: 1.125rem;
+	--semantic-typography-prose-primary-line-height: 1.65;
+	--semantic-typography-prose-secondary-font-size: 1rem;
+	--semantic-typography-prose-secondary-line-height: 1.6;
+	--semantic-dimension-space-flow-small: 1.25rem;
+	--semantic-dimension-space-flow-medium: 1.5rem;
+	--semantic-dimension-space-flow-large: 1.75rem;
+
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.text :is(h1, h2, h3, h4, h5, h6) {
+	line-height: 1.3;
+	text-wrap: balance;
+	scroll-margin-block-start: var(--blogs-bar);
+}
+
+.text :is(h1, h2, h3, h4, h5, h6):focus {
+	outline: none;
+}
+
+.text h2 {
+	font-size: 1.75rem;
+}
+
+.text h3 {
+	font-size: 1.375rem;
+}
+
+.text :is(h4, h5, h6) {
+	font-size: 1.125rem;
+}
+
+/* A heading belongs to what follows it. */
+.text * + h2 {
+	margin-block-start: 3.25rem;
+}
+
+.text * + h3 {
+	margin-block-start: 2.5rem;
+}
+
+.text * + :is(h4, h5, h6) {
+	margin-block-start: 2rem;
+}
+
+.text :is(h1, h2, h3, h4, h5, h6) + * {
+	margin-block-start: 0.875rem;
+}
+
+.text :is(h1, h2, h3, h4, h5, h6) + :is(h3, h4, h5, h6) {
+	margin-block-start: 1.25rem;
+}
+
+.text li + li {
+	margin-block-start: 0.5rem;
+}
+
+@media (width < 48rem) {
+	.text {
+		--semantic-typography-prose-primary-font-size: 1.0625rem;
+		--semantic-typography-prose-secondary-font-size: 0.9375rem;
+	}
+
+	.lede {
+		font-size: 1.125rem;
+	}
+}
+
+/* Code runs from left to right in any language. */
+.text :is(pre, code, [data-code-snippet]) {
+	direction: ltr;
+	text-align: start;
+}
+
+/* The translation's own notes: a soft fill and a smaller size, so none reads as a quote of the author's. */
+.text .note {
+	--semantic-typography-primary: var(--semantic-typography-prose-secondary);
+	--semantic-dimension-space-flow-small: 0.75rem;
+
+	padding: var(--semantic-dimension-space-padding-x-large) calc(var(--semantic-dimension-space-padding-x-large) * 1.25);
+	border-radius: calc(var(--semantic-dimension-radius-medium) * 1.5);
+	background-color: var(--semantic-color-background-fill-ghost-information-hover);
+	color: var(--semantic-color-text-primary);
+	font-size: var(--semantic-typography-prose-secondary-font-size);
+	line-height: var(--semantic-typography-prose-secondary-line-height);
+}
+
+.text .note[data-blogs-note="warn"] {
+	background-color: var(--semantic-color-background-fill-ghost-warning-hover);
+}
+
+.text .note :is(p, li, ul, ol) {
+	font-size: inherit;
+	line-height: inherit;
+}
+
+/* The quotation mark is the author's quotes'. */
+.text .note::before {
+	content: none;
+}
+
+/* A picture as wide as the text and no wider than it is, its caption under it. */
+.figures,
+.figure {
+	display: block;
+}
+
+.figure + .figure {
+	margin-block-start: var(--semantic-dimension-space-flow-large);
+}
+
+.figure > button {
+	display: block;
+	inline-size: fit-content;
+	max-inline-size: 100%;
+	min-inline-size: 0;
+	margin: 0;
+	margin-inline: auto;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: none;
+	cursor: zoom-in;
+}
+
+.figure > button > img {
+	display: block;
+	inline-size: auto;
+	block-size: auto;
+	max-inline-size: 100%;
+	max-block-size: 90dvh;
+	border-radius: var(--semantic-dimension-radius-medium);
+	outline: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-small));
+}
+
+.caption {
+	display: block;
+	margin-block-start: var(--semantic-dimension-space-gap-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	text-align: center;
+	text-wrap: balance;
+}
+
+.foot {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-large);
+	margin-block-start: calc(var(--semantic-dimension-space-gap-x-large) * 2);
+	padding-block-start: var(--semantic-dimension-space-gap-x-large);
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.next > .post {
+	padding-block: var(--semantic-dimension-space-padding-large) 0;
+}
+
+@container blogs-reader (width < 39rem) {
+	.next > .post > .cover {
+		inline-size: 6rem;
+		block-size: 4rem;
+	}
+}
+
+.topicChoice {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-block-size: var(--semantic-dimension-size-large);
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	text-align: start;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.topicChoice[aria-current] {
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+@media (hover: hover) {
+	.topicLink:hover,
+	.siteLink.siteLink:hover {
+		color: var(--semantic-color-text-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.topicChoice:hover {
+		background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.imageLoading {
+	color: var(--semantic-color-text-secondary);
+}
+
+.noImage {
+	display: flex;
+	flex-direction: column;
+	grid-column: 1 / -1;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	max-inline-size: 100%;
+	padding: var(--semantic-dimension-space-padding-medium);
+	border: var(--semantic-dimension-border-width-default) dashed var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	font: var(--semantic-typography-ui-primary);
+}
+
+.sheet,
+.summary {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	min-inline-size: 0;
+}
+
+.folderForm {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.sheetActions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.entries {
+	max-block-size: 40dvh;
+	overflow: auto;
+	border-block: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.entries > li {
+	padding-block: var(--semantic-dimension-space-padding-small);
+	overflow-wrap: anywhere;
+}
+
+.entries > li + li {
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.entryTitle {
+	font: var(--semantic-typography-ui-primary);
+}
+
+.path,
+.missing {
+	overflow-wrap: anywhere;
+}
+
+.missing {
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.missing code,
+.path {
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.warning {
+	color: var(--semantic-color-text-warning);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.request {
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-small);
+	border-radius: var(--semantic-dimension-radius-small);
+	background-color: var(--semantic-color-background-fill-secondary);
+	font: var(--semantic-typography-code-secondary);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* The post's text and the bar over it. */
+.textBox {
+	position: relative;
+	min-inline-size: 0;
+}
+
+.passageLayer {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inline-size: 0;
+	block-size: 0;
+	z-index: 1;
+}
+
+/* At the foot of the view while the text is in it, taking no room of the text's own. */
+.passageDock {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: 1;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	block-size: 0;
+}
+
+/* A small floating bar in the opposite colour, over the text it acts on. */
+.passageBar {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	inline-size: max-content;
+	min-inline-size: 0;
+	block-size: 2.25rem;
+	margin: 0;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	border: 0;
+	border-radius: calc(var(--semantic-dimension-radius-medium) + var(--semantic-dimension-radius-small));
+	background-color: var(--semantic-color-background-fill-inverse);
+	box-shadow: var(--semantic-shadow-popup);
+	color: var(--semantic-color-text-on-inverse-fill);
+	white-space: nowrap;
+	animation: passageBar 140ms ease-out;
+}
+
+/* `translate`, as its place is its `transform`. */
+@keyframes passageBar {
+	from {
+		opacity: 0;
+		translate: 0 0.375rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.passageBar {
+		animation: none;
+	}
+}
+
+.passageBar > button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	block-size: 100%;
+	margin: 0;
+	padding-block: 0;
+	padding-inline: var(--semantic-dimension-space-padding-medium);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: none;
+	color: inherit;
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+	cursor: pointer;
+}
+
+.passageBar > button > svg {
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+}
+
+.passageBar > button:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid currentColor;
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-ring));
+}
+
+.passageBar > button:active {
+	background-color: var(--semantic-color-background-fill-inverse-active);
+}
+
+@media (hover: hover) {
+	.passageBar > button:hover {
+		background-color: var(--semantic-color-background-fill-inverse-hover);
+	}
+}
+
+.passageDock .passageBar {
+	margin-block-end: calc(
+		var(--semantic-dimension-space-padding-medium) +
+		var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))
+	);
+}
+
+/* A finger's height. */
+.passageDock .passageBar {
+	block-size: var(--semantic-dimension-size-x-large);
+}
+
+.chat {
+	position: sticky;
+	inset-block-start: var(--chat-start, 0px);
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	block-size: calc(var(--chat-room, 100dvh) - var(--chat-start, 0px));
+	border-inline-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	container-type: inline-size;
+}
+
+/* A grip wider than its line, over the pane's edge. */
+.chatEdge {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: calc(-1 * var(--semantic-dimension-space-padding-x-small));
+	inline-size: calc(2 * var(--semantic-dimension-space-padding-x-small));
+	z-index: 1;
+	cursor: col-resize;
+	touch-action: none;
+}
+
+@media (hover: hover) {
+	.chatEdge:hover {
+		background-color: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.chatEdge:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+}
+
+.chatHead {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	box-sizing: border-box;
+	min-block-size: var(--blogs-bar, 3rem);
+	padding-inline: var(--semantic-dimension-space-padding-large) 0;
+	border-block-end: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.chatTitle {
+	flex: 1;
+	min-inline-size: 0;
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.chatNote {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-padding-medium);
+	color: var(--semantic-color-text-secondary);
+}
+
+.conversation {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	block-size: 100%;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+/* A height of its own, so the transcript scrolls in it and the composer stays in sight: the drawer's on a phone, most of
+ * what a modal may take on a wide viewport (a narrow pane there has no room beside the post). */
+.chatSheet {
+	display: flex;
+	flex-direction: column;
+	block-size: 60dvh;
+}
+
+@media (width < 48rem) {
+	.chatSheet {
+		block-size: 100%;
+	}
+}
+
+.asked {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	min-inline-size: 0;
+}
+
+/* The post an agent saved, in its session's transcript: as wide as the text, as the other plugins' cards there. */
+.savedCard {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	max-inline-size: none;
+}
+
+/* On a phone the title needs the line: what was done to the post goes, which the agent's words say too. */
+@media (width < 48rem) {
+	.savedDone {
+		display: none;
+	}
+}
+
+.savedThere {
+	min-inline-size: 0;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.askedPassage {
+	max-block-size: 12rem;
+	margin: 0;
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+	border-inline-start: var(--semantic-dimension-border-width-medium) solid var(--semantic-color-border-primary);
+	overflow: auto;
+	overflow-wrap: anywhere;
+	white-space: pre-line;
+}
+
+.askedPassage[data-code] {
+	font: var(--semantic-typography-code-secondary);
+	white-space: pre-wrap;
+}
+
+.chatRow {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-medium);
+	padding: var(--semantic-dimension-space-padding-medium) var(--semantic-dimension-space-padding-small);
+	border-block-end: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+	overflow-wrap: anywhere;
+}
+
+.chatRow > .facts {
+	flex: none;
+}
