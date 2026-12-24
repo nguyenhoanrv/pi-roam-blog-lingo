@@ -5,6 +5,11 @@ plugin cho [Pi Roam](https://github.com/earendil-works/pi).
 
 [English](README.md)
 
+https://github.com/user-attachments/assets/0e40c086-f13b-4380-bd17-fa4757a1bf30
+
+Video giới thiệu 38 giây, dùng bài viết mẫu. Nhạc: Sascha Ende, [ende.app](https://ende.app)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), có chỉnh sửa.
+
 ![Một bài đã dịch trong trình đọc, bên cạnh là khung trò chuyện giải thích đoạn vừa chọn](docs/images/reader-chat.vi.png)
 
 - **Dịch:** agent của Pi dịch từng đoạn, giữ nguyên ảnh và code, giải thích chỗ khó ngay tại chỗ. Bạn chọn ngôn ngữ, chủ đề và

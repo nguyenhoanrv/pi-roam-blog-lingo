@@ -5,6 +5,11 @@ plugin for [Pi Roam](https://github.com/earendil-works/pi).
 
 [Tiếng Việt](README.vi.md)
 
+https://github.com/user-attachments/assets/0e40c086-f13b-4380-bd17-fa4757a1bf30
+
+The 38-second demo is in Vietnamese; its post is a sample. Music: Sascha Ende, [ende.app](https://ende.app)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), edited.
+
 ![A translated post in the reader, a chat beside it explaining the passage that was selected](docs/images/reader-chat.png)
 
 - **Translate:** Pi's agent translates every paragraph, keeps the pictures and the code, and explains the hard parts where
