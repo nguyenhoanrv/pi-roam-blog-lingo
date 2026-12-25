@@ -1,1 +1,4 @@
 node_modules/
+# Copies of dev/ to run the checks with; a tracked one makes Pi run npm at every install.
+/package.json
+/package-lock.json

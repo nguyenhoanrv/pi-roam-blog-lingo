@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "hoan.blogs",
-	"version": "0.6.1",
+	"version": "0.6.2",
 	"title": "Blog library",
 	"description": "Translates technical blog posts into your language, keeps them in a library by topic, and answers questions about any passage as you read.",
 	"icon": "menu_book"

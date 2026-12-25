@@ -24,6 +24,10 @@ jobs:
         with:
           node-version: 26.15.1
           cache: npm
+          cache-dependency-path: dev/package-lock.json
+      # With one at the top, Pi runs npm to install the plugin, and fails where there is none.
+      - run: test -z "$(git ls-files package.json package-lock.json)"
+      - run: cp dev/package.json dev/package-lock.json .
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npm test

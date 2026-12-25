@@ -1,5 +1,12 @@
 # Changes
 
+## [0.6.2]
+
+### Fixed
+
+- Installs on a machine without `npm`, where it failed with "installing its dependencies failed". The plugin has no
+  dependencies; the development files that made Pi look for some are in `dev/` now.
+
 ## [0.6.1]
 
 ### Fixed

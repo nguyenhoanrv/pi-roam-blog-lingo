@@ -1,6 +1,6 @@
 {
 	"name": "pi-roam-blog-lingo",
-	"version": "0.6.1",
+	"version": "0.6.2",
 	"private": true,
 	"description": "Translate technical blogs into your language, keep them in a library by topic, and ask AI as you read. A plugin for Pi Roam.",
 	"license": "MIT",
